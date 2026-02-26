@@ -17,6 +17,10 @@ pygame.display.set_caption("Snake Game")
 PRETO = (0, 0, 0)
 VERDE = (0, 255, 0)
 VERMELHO = (255, 0, 0)
+BRANCO = (255, 255, 255)
+
+# Fonte
+fonte = pygame.font.SysFont("Arial", 24)
 
 # Clock
 clock = pygame.time.Clock()
@@ -25,6 +29,9 @@ FPS = 10
 # Cobra
 snake = [(100, 100), (80, 100), (60, 100)]
 direcao = (TAMANHO, 0)
+
+# Pontuação
+pontuacao = 0
 
 # Comida
 def gerar_comida():
@@ -41,10 +48,16 @@ def desenhar():
         pygame.draw.rect(TELA, VERDE, (*parte, TAMANHO, TAMANHO))
 
     pygame.draw.rect(TELA, VERMELHO, (*comida, TAMANHO, TAMANHO))
+
+    # Mostrar pontuação
+    texto = fonte.render(f"Pontuação: {pontuacao}", True, BRANCO)
+    TELA.blit(texto, (10, 10))
+
     pygame.display.update()
 
 def mover():
     global comida
+    global pontuacao
 
     x, y = snake[0]
     dx, dy = direcao
@@ -63,6 +76,7 @@ def mover():
 
     if nova_cabeca == comida:
         comida = gerar_comida()
+        pontuacao += 1
     else:
         snake.pop()
 
